@@ -1,0 +1,20 @@
+{
+  "name": "marketverse",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VirtuaQuest (formerly MarketVerse) - trade real global markets, crypto and options with virtual money; C++ exchange engine, quant labs, AI mentor and education",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace server & npm run dev --workspace web",
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace web",
+    "start": "npm run start --workspace server",
+    "test": "npm test --workspace server",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace web",
+    "test:e2e": "node scripts/e2e.mjs"
+  }
+}

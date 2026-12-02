@@ -1,0 +1,13 @@
+node_modules/
+web/dist/
+server/data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+scripts/check_*.json
+
+# Local editor settings
+.claude/

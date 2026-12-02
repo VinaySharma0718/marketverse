@@ -1,0 +1,32 @@
+# Render Blueprint (FREE plan) — Render dashboard → New → Blueprint → select this repo.
+# You'll be asked for the values marked `sync: false`. Nothing secret is stored in git.
+#
+# The free plan has no persistent disk, so the database is saved to a free Turso database
+# (snapshots every 3 minutes and on shutdown) and restored on every start.
+services:
+  - type: web
+    name: marketverse
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /data/marketverse.db
+      - key: TURSO_DATABASE_URL      # required on the free plan, e.g. libsql://marketverse-you.turso.io
+        sync: false
+      - key: TURSO_AUTH_TOKEN        # required on the free plan
+        sync: false
+      - key: ALPACA_API_KEY_ID
+        sync: false
+      - key: ALPACA_API_SECRET_KEY
+        sync: false
+      - key: FINNHUB_API_KEY
+        sync: false
+      - key: RESEND_API_KEY          # optional: verification/reset emails
+        sync: false
+      - key: ANTHROPIC_API_KEY       # optional: AI mentor language model (paid API)
+        sync: false

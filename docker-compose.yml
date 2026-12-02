@@ -1,0 +1,15 @@
+# Run locally or on any VM:  docker compose up -d --build   (reads secrets from .env)
+services:
+  marketverse:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DB_PATH: /data/marketverse.db
+    volumes:
+      - marketverse-data:/data
+volumes:
+  marketverse-data:
